@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  
+  <!-- Profile Page CSS -->
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="#home" id="navbar__logo" href="#"><img src="images/Logo.png" alt="Bloom Florals"></a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="navbar__menu">
+                <li class="navbar__item">
+                    <a href="homepage.html" class="navbar__links" id="home-page">Home</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="homepage.html" class="navbar__links" id="about-page">About</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="homepage.html" class="navbar__links" id="services-page">Services</a>
+                </li>
+
+                <li class="navbar__profile">
+
+                  <button class="profile-trigger" id="profile-toggle" aria-haspopup="true" aria-expanded="false">
+                    
+                    <span class="profile-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"></path>
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      </svg>
+                    </span>
+
+                    <span class="profile-name">Profile</span>
+
+                    <svg class="chevron" viewBox="0 0 24 24">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+
+                  </button>
+
+                  <div class="profile-menu" id="profile-dropdown">
+                    <a href="#profile">My Profile</a>
+                    <a href="#settings">Settings</a>
+                    <hr>
+
+                    <!-- ===== NOTE: Pre dito yung sign out ===== -->
+                    <a href="#" class="btn danger full">Sign out</a>
+                  </div>
+
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+  <!-- ===== PROFILE PAGE ===== -->
+  <main class="profile-page">
+
+    <!-- PROFILE HEADER -->
+    <header class="profile-header">
+      <div class="profile-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.25a7.5 7.5 0 0115 0" />
+        </svg>
+      </div>
+
+      <div class="profile-info">
+        <h1 id="profileDisplayName">Loading...</h1>
+        <p class="profile-email" id="profileDisplayEmail">loading@email.com</p>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <section class="profile-layout">
+
+      <!-- LEFT COLUMN -->
+      <aside>
+
+        <!-- NAV -->
+        <div class="profile-card profile-nav">
+          <h4>User Profile</h4>
+          <button data-section="profile" class="active">Profile</button>
+          <button data-section="bookings">Bookings</button>
+          <button data-section="notifications"> Notifications <span class="notif-badge" id="notifBadge" hidden>0</span></button>
+          <button data-section="settings">Settings</button>
+        </div>
+
+        <!-- ACCOUNT -->
+        <div class="profile-card">
+          <a href="#" class="btn danger full">Sign out</a>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT COLUMN -->
+      <section>
+
+        <!-- PROFILE SECTION -->
+        <div id="profile" class="profile-section active profile-card">
+
+          <!-- Header -->
+          <div class="profile-header-row">
+          <div class="profile-title-group">
+            <h4>Profile</h4>
+            <p class="profile-subtitle">Manage your personal information</p>
+          </div>
+
+          <button id="editProfileBtn" class="btn ghost small">Edit</button>
+        </div>
+
+
+          <!-- Fields -->
+          <div class="profile-fields">
+
+            <div class="detail-row">
+              <label>Full Name</label>
+              <p id="nameText" class="field-text">Arjay Pangilinan</p>
+              <input id="nameInput" class="field-input" type="text" value="Arjay Pangilinan" hidden>
+            </div>
+
+            <div class="detail-row disabled">
+              <label>Email</label>
+
+              <p class="field-text" id="emailText">loading@email.com</p>
+              <span class="field-note">Email can’t be changed</span>
+            </div>
+
+            <div class="detail-row">
+              <label>Contact Number</label>
+              <p id="contactText" class="field-text">+63 912 345 6789</p>
+              <input id="contactInput" class="field-input" type="text" value="+63 912 345 6789" hidden>
+            </div>
+
+          </div>
+
+
+          <!-- Actions -->
+          <div class="profile-actions" id="profileActions" hidden>
+            <button id="saveProfileBtn" class="btn primary">
+              Save Changes
+            </button>
+            <button id="cancelProfileBtn" class="btn ghost">
+              Cancel
+            </button>
+          </div>
+
+        </div>
+
+        <!-- BOOKINGS SECTION -->
+        <div id="bookings" class="profile-section profile-card">
+          <div class="profile-header-row">
+            <div class="profile-title-group">
+              <h4>Bookings & Events</h4>
+              <p class="profile-subtitle">Track your ongoing and past reservations</p>
+            </div>
+          </div>
+
+          <p id="bookingsLoading" class="booking-empty">Loading bookings...</p>
+          <p id="bookingsEmpty" class="booking-empty" hidden>No bookings yet.</p>
+
+          <div class="booking-group" id="ongoingGroup" hidden>
+            <div class="booking-group-header">
+              <h5>Ongoing</h5>
+              <span class="booking-count" id="ongoingCount"></span>
+            </div>
+            <div id="bookingOngoing"></div>
+          </div>
+
+          <div class="booking-group" id="pastGroup" hidden>
+            <div class="booking-group-header">
+              <h5>Past</h5>
+              <span class="booking-count" id="pastCount"></span>
+            </div>
+            <div id="bookingPast"></div>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS SECTION -->
+        <div id="notifications" class="profile-section profile-card">
+
+          <!-- Header -->
+          <div class="profile-header-row">
+            <div class="profile-title-group">
+              <h4>Notifications</h4>
+              <p class="profile-subtitle">Recent updates and alerts</p>
+            </div>
+
+            <button class="btn ghost small" id="markAllReadBtn">
+              Mark all as read
+            </button>
+          </div>
+
+          <!-- Notification List -->
+          <div class="notification-list" id="notificationList"></div>
+          <p class="notification-empty" id="notificationEmpty" hidden>No notifications yet.</p>
+        </div>
+
+        <!-- SETTINGS SECTION -->
+        <div id="settings" class="profile-section profile-card">
+          <h4>Settings</h4>
+
+          <label class="setting-row">
+            <span>Email Notifications</span>
+            <input type="checkbox" checked>
+          </label>
+        </div>
+
+      </section>
+    </section>
+  </main>
+
+
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="detailsModal">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h3 id="modalTitle">Event Title</h3>
+      <button class="modal-close" id="closeModal">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <p><strong>Date & Time</strong></p>
+      <p id="modalDate"></p>
+
+      <p><strong>Location</strong></p>
+      <p id="modalLocation"></p>
+
+      <p><strong>Description</strong></p>
+      <p id="modalDescription"></p>
+    </div>
+
+    <button class="cancel-booking-btn" id="openCancelModal">
+      Cancel Booking
+    </button>
+
+
+  </div>
+</div>
+
+<!-- CANCEL CONFIRMATION MODAL -->
+<div class="modal-overlay" id="cancelModal">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h3>Cancel Booking</h3>
+      <button class="modal-close" id="closeCancelModal">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="cancel-note">
+        Please tell us why you’re cancelling this booking.
+      </p>
+
+      <div class="cancel-reasons">
+        <label>
+          <input type="radio" name="cancelReason" value="Schedule conflict">
+          Schedule conflict
+        </label>
+
+        <label>
+          <input type="radio" name="cancelReason" value="Personal reasons">
+          Personal reasons
+        </label>
+
+        <label>
+          <input type="radio" name="cancelReason" value="Found another event">
+          Found another event
+        </label>
+
+        <label>
+          <input type="radio" name="cancelReason" value="Other">
+          Other
+        </label>
+      </div>
+
+      <textarea
+        class="cancel-message"
+        placeholder="Optional message (tell us more)"
+      ></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="profile-btn" id="backBtn">Back</button>
+      <button class="profile-btn danger" id="confirmCancel">
+        Confirm Cancellation
+      </button>
+    </div>
+
+  </div>
+</div>
+
+  <script src="js/app.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

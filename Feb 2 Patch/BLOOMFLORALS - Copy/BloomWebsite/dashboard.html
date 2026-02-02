@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Requests | Bloom Admin</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="css/analytics.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <div class="app-layout">
+            <aside class="sidebar">
+                <h2 class="logo">Bloom</h2>
+                <nav class="sidebar-nav">
+                    <button class="nav-link active" data-section="dashboard">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="2" />
+                            <rect x="14" y="3" width="7" height="7" rx="2" />
+                            <rect x="3" y="14" width="7" height="7" rx="2" />
+                            <rect x="14" y="14" width="7" height="7" rx="2" />
+                        </svg>
+                        Dashboard
+                    </button>
+
+                    <div class="nav-section">
+                        <p class="nav-title">REQUESTS</p>
+
+                        <button class="nav-link" data-section="popup-requests">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M4 4h16v12H4z" />
+                                <path d="M22 6l-10 7L2 6" />
+                            </svg>
+                            Popup Invitations
+                            <span class="badge-count" id="badge-popup">0</span>
+                        </button>
+
+                        <button class="nav-link" data-section="event-requests">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M3 22V7l9-4 9 4v15" />
+                                <path d="M9 22V12h6v10" />
+                            </svg>
+                            Event Requests
+                            <span class="badge-count" id="badge-event">0</span>
+                        </button>
+
+                        <button class="nav-link" data-section="seminar-requests">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M8 12h8" />
+                                <path d="M12 8v8" />
+                            </svg>
+                            Seminar Requests
+                            <span class="badge-count" id="badge-seminar">0</span>
+                        </button>
+
+                        <button class="nav-link" data-section="package-management">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M21 8l-9 5-9-5 9-5 9 5z" />
+                                <path d="M3 8v8l9 5 9-5V8" />
+                            </svg>
+                            Event Packages
+                        </button>
+
+                        <button class="nav-link" data-section="flower-management">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M12 2c2 1 3 3 3 5" />
+                                <path d="M12 2c-2 1-3 3-3 5" />
+                                <path d="M22 12c-1 2-3 3-5 3" />
+                                <path d="M22 12c-1-2-3-3-5-3" />
+                                <path d="M12 22c-2-1-3-3-3-5" />
+                                <path d="M12 22c2-1 3-3 3-5" />
+                                <path d="M2 12c1-2 3-3 5-3" />
+                                <path d="M2 12c1 2 3 3 5 3" />
+                            </svg>
+                            Flower Catalog
+                        </button>
+                    </div>
+
+                </nav>
+
+                <button class="signout-btn">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <path d="M16 17l5-5-5-5" />
+                        <path d="M21 12H9" />
+                    </svg>
+                    Sign Out
+                </button>
+            </aside>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- ================= DASHBOARD ================= -->
+            <section id="dashboard" class="request-section">
+
+                <header class="header">
+                    <h1>Dashboard</h1>
+                    <span class="subtitle">Welcome back</span>
+                </header>
+
+                <!-- Stats -->
+                <section class="cards">
+
+                <div class="card kpi primary">
+                    <div class="card-label">Total Bookings</div>
+                    <div class="card-value" id="stat-total">0</div>
+                    <div class="card-meta positive">▲ 12% vs last month</div>
+                </div>
+
+                <div class="card kpi">
+                    <div class="card-label">Bookings This Month</div>
+                    <div class="card-value" id="stat-month">0</div>
+                    <div class="card-meta neutral">This month</div>
+                </div>
+
+                <div class="card kpi">
+                    <div class="card-label">Active Events</div>
+                    <div class="card-value" id="stat-active">0</div>
+                    <div class="card-meta neutral">Upcoming & ongoing</div>
+                </div>
+
+                <div class="card kpi danger">
+                    <div class="card-label">Cancellation Rate</div>
+                    <div class="card-value" id="stat-cancel">0%</div>
+                    <div class="card-meta negative">Needs attention</div>
+                </div>
+
+                </section>
+
+                <!-- Booking Trends -->
+                <section class="analytics-section">
+                <div class="analytics-header-row">
+                    <div>
+                    <h2>Booking Trends</h2>
+                    <span class="subtitle">Bookings over time</span>
+                    </div>
+
+                    <div class="analytics-filters">
+                    <select id="monthFilter">
+                        <option value="all">All Months</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+
+                    <select id="yearFilter">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="bookingTrendChart"></canvas>
+                </div>
+                </section>
+
+
+                <!-- This is after the trend ui -->
+                <section class="content-box analytics-section">
+                    <div class="analytics-header">
+                        <h3>Booking Status Breakdown</h3>
+                        <span class="subtitle">Overview of booking states</span>
+                    </div>
+
+                    <div class="status-breakdown">
+                        <canvas id="bookingStatusChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- This is after the bar graph -->
+                <section class="content-box analytics-section">
+                    <div class="analytics-header">
+                        <h3>Top Events</h3>
+                        <span class="subtitle">Best performing seminars</span>
+                    </div>
+
+                    <table class="analytics-table">
+                        <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Bookings</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="topEventsTable"></tbody>
+                    </table>
+                </section>
+
+
+
+
+
+
+                <!-- Activity -->
+                <section class="content-box">
+                    <h3>Recent Activity</h3>
+                    <ul id="recentActivity"></ul>
+                </section>
+            </section>
+
+            <!-- ================= POPUP REQUESTS ================= -->
+            <section id="popup-requests" class="request-section" hidden>
+
+                <!-- HEADER -->
+                <header class="header">
+                    <h1>Popup Invitations</h1>
+                    <span class="subtitle">
+                        Review and accept popup invitations (no payment required)
+                    </span>
+                </header>
+
+                <!-- SUMMARY ROW -->
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Invitations</h3>
+                        <p id="popupTotalCount">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Pending</h3>
+                        <p id="popupPendingCount">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Accepted</h3>
+                        <p id="popupAcceptedCount">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Declined</h3>
+                        <p id="popupDeclinedCount">0</p>
+                    </div>
+                </div>
+
+                <!-- LIST -->
+                <div class="request-list-container">
+
+                    <div class="list-header">
+                        <h3>Popup Invitations</h3>
+                        <span id="popupCountLabel">0 pending</span>
+                    </div>
+
+                    <!-- FILTER BAR -->
+                    <div class="filter-bar">
+
+                        <!-- SEARCH -->
+                        <div class="filter-group search">
+                            <svg class="filter-icon" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
+                            <input type="text" placeholder="Search popup name, location, organizer..." />
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select>
+                                <option>All</option>
+                                <option>Pending</option>
+                                <option>Accepted</option>
+                                <option>Declined</option>
+                            </select>
+                        </div>
+
+                        <!-- SORT -->
+                        <div class="filter-group">
+                            <label>Sort</label>
+                            <select>
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                            </select>
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="filter-group">
+                            <label>Date</label>
+                            <input type="date" />
+                        </div>
+
+                    </div>
+
+                    <section class="request-list scrollable" id="popupRequestList"></section>
+
+                </div>
+
+            </section>
+
+            <!-- ================= EVENT REQUESTS ================= -->
+
+            <section id="event-requests" class="request-section" hidden>
+
+                <!-- HEADER -->
+                <header class="header">
+                    <h1>Event Requests</h1>
+                    <span class="subtitle">
+                        Manage event bookings and payment progress
+                    </span>
+                </header>
+
+                <!-- SUMMARY ROW -->
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Requests</h3>
+                        <p id="eventTotalCount">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Pending Approval</h3>
+                        <p id="eventPendingCount">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Awaiting Payment</h3>
+                        <p id="eventAwaitingCount">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>For Review</h3>
+                        <p id="eventReviewCount">0</p>
+                    </div>
+                </div>
+
+                <!-- LIST CONTAINER -->
+                <div class="request-list-container">
+
+                    <div class="list-header">
+                        <h3>Event Requests</h3>
+                        <span id="eventCountLabel">0 total</span>
+                    </div>
+
+                    <!-- FILTER BAR -->
+                    <div class="filter-bar">
+
+                        <!-- SEARCH -->
+                        <div class="filter-group search">
+                            <svg class="filter-icon" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
+                            <input type="text" placeholder="Search client, event name, location..." />
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select>
+                                <option>All</option>
+                                <option>Pending Approval</option>
+                                <option>Awaiting Payment</option>
+                                <option>Payment Submitted</option>
+                            </select>
+                        </div>
+
+                        <!-- SORT -->
+                        <div class="filter-group">
+                            <label>Sort</label>
+                            <select>
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                            </select>
+                        </div>
+
+                        <!-- DATE -->
+                        <div class="filter-group">
+                            <label>Date</label>
+                            <input type="date" />
+                        </div>
+
+                    </div>
+
+                    <section class="request-list scrollable" id="eventRequestList"></section>
+                </div>
+
+            </section>
+
+            <!-- ================= SEMINAR REQUESTS ================= -->
+
+            <section id="seminar-requests" class="request-section" hidden>
+
+                <header class="header">
+                    <h1>Seminar Applications</h1>
+                    <span class="subtitle">
+                        Manage seminar participants and approvals
+                    </span>
+                </header>
+
+                <div class="request-list-container">
+
+                    <div class="list-header">
+                        <h3>Seminar Catalog</h3>
+                        <span id="seminarCatalogCount">0 seminars</span>
+                    </div>
+
+                    <form id="seminarForm" class="seminar-form">
+                        <div class="form-grid">
+                            <label>
+                                Title
+                                <input type="text" id="seminarTitleInput" placeholder="Seminar title" required />
+                            </label>
+                            <label>
+                                Date
+                                <input type="date" id="seminarDateInput" required />
+                            </label>
+                            <label>
+                                Time
+                                <input type="text" id="seminarTimeInput" placeholder="1:00 PM - 5:00 PM" />
+                            </label>
+                            <label>
+                                Location
+                                <input type="text" id="seminarLocationInput" placeholder="Makati City, Philippines" />
+                            </label>
+                            <label>
+                                Seminar Image
+                                <input type="file" id="seminarImageInput" accept="image/*" />
+                            </label>
+                            <label>
+                                Preview
+                                <img id="seminarImagePreview" class="seminar-image-preview" src="images/event1.jpg" alt="Seminar preview" />
+                            </label>
+                            <label class="form-span">
+                                Description
+                                <textarea id="seminarDescInput" rows="3" placeholder="Short description"></textarea>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn accept" id="seminarSubmitBtn">Create Seminar</button>
+                            <button type="button" class="btn decline" id="seminarCancelBtn" hidden>Cancel</button>
+                        </div>
+                    </form>
+
+                    <section class="seminar-catalog-list" id="seminarCatalogList"></section>
+
+                </div>
+
+                <div class="request-list-container">
+
+                    <div class="list-header">
+                        <h3>Active Seminars</h3>
+                        <span id="seminarCountLabel">0 seminars</span>
+                    </div>
+
+                    <section class="seminar-grid" id="seminarRequestList"></section>
+                </div>
+
+            </section>
+
+            <!-- ================= PACKAGE MANAGEMENT ================= -->
+            <section id="package-management" class="request-section" hidden>
+
+                <header class="header">
+                    <h1>Event Packages</h1>
+                    <span class="subtitle">
+                        Add, edit, and remove event packages shown to customers
+                    </span>
+                </header>
+
+                <div class="request-list-container">
+
+                    <div class="list-header">
+                        <h3>Package Builder</h3>
+                        <span id="packageCountLabel">0 packages</span>
+                    </div>
+
+                    <form id="packageForm" class="package-form">
+                        <div class="form-grid">
+                            <label>
+                                Package Name
+                                <input type="text" id="packageNameInput" placeholder="Sunbeam Package" required />
+                            </label>
+                            <label>
+                                Price (PHP)
+                                <input type="number" id="packagePriceInput" min="0" step="1" placeholder="16000" required />
+                            </label>
+                            <label>
+                                Pax
+                                <input type="number" id="packagePaxInput" min="1" step="1" placeholder="100" required />
+                            </label>
+                            <label>
+                                Inclusions
+                                <div class="package-inclusions">
+                                    <input type="number" id="packageMainFlowersInput" min="0" step="1" placeholder="Main flowers" />
+                                    <input type="number" id="packageFillersInput" min="0" step="1" placeholder="Fillers" />
+                                </div>
+                            </label>
+                            <label class="form-span">
+                                Allowed Flowers (for customer selection)
+                                <div class="package-flower-options" id="packageFlowerOptions"></div>
+                            </label>
+                            <label class="package-toggle">
+                                Active
+                                <input type="checkbox" id="packageActiveInput" checked />
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn accept" id="packageSubmitBtn">Create Package</button>
+                            <button type="button" class="btn decline" id="packageCancelBtn" hidden>Cancel</button>
+                        </div>
+                    </form>
+
+                    <section class="package-list" id="packageList"></section>
+
+                </div>
+            </section>
+
+            <!-- ================= FLOWER MANAGEMENT ================= -->
+            <section id="flower-management" class="request-section" hidden>
+
+                <header class="header">
+                    <h1>Flower Catalog</h1>
+                    <span class="subtitle">
+                        Create and remove flowers available for event packages
+                    </span>
+                </header>
+
+                <div class="request-list-container">
+
+                    <div class="list-header">
+                        <h3>Flowers</h3>
+                        <span id="flowerCountLabel">0 flowers</span>
+                    </div>
+
+                    <form id="flowerForm" class="package-form">
+                        <div class="form-grid">
+                            <label>
+                                Flower Name
+                                <input type="text" id="flowerNameInput" placeholder="Rose" required />
+                            </label>
+                            <label>
+                                Type
+                                <select id="flowerTypeInput" required>
+                                    <option value="main">Main Flower</option>
+                                    <option value="filler">Filler</option>
+                                </select>
+                            </label>
+                            <label class="package-toggle">
+                                Active
+                                <input type="checkbox" id="flowerActiveInput" checked />
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn accept" id="flowerSubmitBtn">Add Flower</button>
+                        </div>
+                    </form>
+
+                    <section class="package-list" id="flowerList"></section>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================= POPUP MODAL================= -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-card">
+
+            <button class="close-btn" onclick="closeDetailsModal()">x</button>
+
+            <h2>Booking Details</h2>
+
+            <div class="modal-section">
+                <h4>Client Information</h4>
+                <p><b>Name:</b> <span id="detailName">-</span></p>
+                <p><b>Email:</b> <span id="detailEmail">-</span></p>
+                <p><b>Account ID:</b> <span id="detailUserId">-</span></p>
+                <p><b>Contact:</b> <span id="detailContact">-</span></p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Date & Time</h4>
+                <p id="detailDate">-</p>
+                <p id="detailTime">-</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Location</h4>
+                <p id="detailLocation">-</p>
+                <p id="detailCity">-</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Budget</h4>
+                <p id="detailBudget">-</p>
+            </div>
+
+            <div class="modal-section">
+                <h4>Special Requests</h4>
+                <p id="detailNotes">-</p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn decline" id="detailDecline">Decline</button>
+                <button class="btn accept" id="detailAccept">Accept</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= SEMINAR MODAL================= -->
+    <div id="seminarModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Seminar Applicants</h2>
+                <button class="close-btn" onclick="closeSeminarDetails()">x</button>
+            </div>
+
+            <!-- APPLICANT GRID -->
+            <section class="applicant-grid">
+
+                <!-- APPLICANT CARD -->
+                <div class="applicant-card">
+
+                    <div class="applicant-info">
+                        <h4>Juan Dela Cruz</h4>
+                        <p class="email">juan@email.com</p>
+                        <p class="userid">User ID: #USR-10231</p>
+
+                        <a href="#" class="proof-link" target="_blank">
+                            View GCash Proof
+                        </a>
+
+                        <span class="status pending">Pending</span>
+                    </div>
+
+                    <div class="applicant-actions">
+                        <button class="btn approve">Approve</button>
+                        <button class="btn reject">Reject</button>
+                    </div>
+
+                </div>
+
+                <!-- APPLICANT CARD -->
+                <div class="applicant-card">
+
+                    <div class="applicant-info">
+                        <h4>Maria Santos</h4>
+                        <p class="email">maria@email.com</p>
+                        <p class="userid">User ID: #USR-10245</p>
+
+                        <a href="#" class="proof-link" target="_blank">
+                            View GCash Proof
+                        </a>
+
+                        <span class="status approved">Approved</span>
+                    </div>
+
+                    <div class="applicant-actions">
+                        <button class="btn reject">Reject</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/analytics.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

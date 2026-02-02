@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seminar Booking</title>
+  <link rel="stylesheet" href="seminar.css" />
+</head>
+<body>
+
+<main class="page-wrapper">
+  <section class="booking-container fade-up">
+    <a class="back-link" href="homepage.html">Back to Homepage</a>
+    <h1>Reserve Seminar Slot</h1>
+    <p class="subtitle">
+      You're logged in - review details and upload payment proof
+    </p>
+
+    <div class="card" id="invalidSeminar" hidden>
+      <h2>Seminar Unavailable</h2>
+      <p class="payment-note">
+        This seminar is not available or has already passed. Please choose another date.
+      </p>
+      <a class="secondary-btn" href="seminar.html">Back to upcoming seminars</a>
+    </div>
+
+    <!-- ============================= -->
+    <!-- CORE USER DETAILS (READ-ONLY) -->
+    <!-- ============================= -->
+    <div class="card">
+      <h2>Your Account</h2>
+      <div class="readonly-grid">
+        <div><strong>Name:</strong> <span id="display-name">Loading...</span></div>
+        <div><strong>Email:</strong> <span id="display-email">Loading...</span></div>
+        <div><strong>User ID:</strong> <span id="display-uid">Loading...</span></div>
+      </div>
+    </div>
+
+    <!-- ============================= -->
+    <!-- SEMINAR DETAILS (OWNER SETS) -->
+    <!-- ============================= -->
+    <div class="card seminar-details">
+      <h2>Seminar Information</h2>
+
+      <p><strong>Selected:</strong> <span id="selectedTag">Loading...</span></p>
+      <p><strong>Title:</strong> <span id="seminarTitle">-</span></p>
+      <p><strong>Date & Time:</strong> <span id="seminarDate">-</span> - <span id="seminarTime">-</span></p>
+      <p><strong>Location:</strong> <span id="seminarLocation">-</span></p>
+      <p><strong>Vibe:</strong> <span id="seminarVibe">-</span></p>
+
+      <p class="description" id="seminarDesc">
+        -
+      </p>
+
+      <img
+        src="images/event1.jpg"
+        alt="Seminar Cover"
+        class="seminar-image"
+        id="seminarImage"
+      />
+
+      <a class="secondary-btn" href="seminar.html">
+        View other dates
+      </a>
+    </div>
+
+    <!-- ============================= -->
+    <!-- PAYMENT SECTION -->
+    <!-- ============================= -->
+    <div class="card">
+      <h2>Payment (GCash)</h2>
+
+      <p class="payment-note">
+        Please send the seminar fee via GCash and upload your proof of payment.
+        Your slot will be confirmed after manual verification.
+      </p>
+
+      <div class="gcash-box">
+        <strong>GCash Number:</strong> 09XX-XXX-XXXX<br>
+        <strong>Account Name:</strong> Seminar Organizer
+      </div>
+
+      <label>Upload Proof of Payment</label>
+      <input type="file" accept="image/*" id="paymentProof" />
+    </div>
+
+    <!-- ============================= -->
+    <!-- SUBMIT -->
+    <!-- ============================= -->
+    <button class="submit-btn" id="submitSeminar">
+      Reserve Slot
+    </button>
+
+  </section>
+</main>
+
+<script type="module" src="js/seminar.js"></script>
+</body>
+</html>
